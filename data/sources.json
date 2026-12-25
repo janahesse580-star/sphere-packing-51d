@@ -1,0 +1,82 @@
+{
+ "geometry/dim51/frozen.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/geometry/dim51/frozen.json",
+  "bytes": 15313,
+  "sha256": "0fd59e67c3c9b213cfdb03bfd9002063405bb0640e2b785b67217fd95eb3ae5f"
+ },
+ "scalar/annular_certificate.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/annular_certificate.json",
+  "bytes": 1274665,
+  "sha256": "2e9a0369379c708a8459c463b474b5b2edd986726b1a215ffdf3427141392761"
+ },
+ "scalar/caps/cap_101.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_101.json",
+  "bytes": 14513,
+  "sha256": "ea1ee9f8d9f866800e98df2dd436a9f3297133d96ca0ab19ffc89441834335e5"
+ },
+ "scalar/caps/cap_126.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_126.json",
+  "bytes": 16219,
+  "sha256": "99aec295caa0051bb05e0c61b26e9d686d2c9de184d493f0959420e1a1a5df88"
+ },
+ "scalar/caps/cap_151.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_151.json",
+  "bytes": 22321,
+  "sha256": "89ecb737e33f3c26807113c6917206f51f16dc374de3fe49d9bb10a02412bf38"
+ },
+ "scalar/caps/cap_176.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_176.json",
+  "bytes": 15027,
+  "sha256": "28d6bb65df94f86320f48e0c295282a565b1c9f1cf0ace90e65c116afe2fe074"
+ },
+ "scalar/caps/cap_177.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_177.json",
+  "bytes": 27234,
+  "sha256": "f33928785192cf4391f603e28f4683ffa3f8b64f0cc8cf10b2f4d7b15e29a877"
+ },
+ "scalar/caps/cap_202.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_202.json",
+  "bytes": 28757,
+  "sha256": "9404fc7ed3461fb3c35b12d6da1a43ba0814a7ab88d1701d47e7dce38d0de0ab"
+ },
+ "scalar/caps/cap_203.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_203.json",
+  "bytes": 31270,
+  "sha256": "4175744fbcffa682f95e00fd77570132e98d17bb105becf12d008cd21aad0ea8"
+ },
+ "scalar/caps/cap_229.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_229.json",
+  "bytes": 38498,
+  "sha256": "e4a4d99012be8b40c273080d2baf83bdfbaf59a6e15c42f213d497f4a24048cc"
+ },
+ "scalar/caps/cap_52.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_52.json",
+  "bytes": 6688,
+  "sha256": "153475567d2f3019caf56c671f0f4d9288783b2cf7cca3a1ca8fcc94177ec61e"
+ },
+ "scalar/caps/cap_76.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_76.json",
+  "bytes": 9768,
+  "sha256": "eef3587e6166119ab782f0b84b0a7c0892c01e7ca8e85af197de30f251dc7934"
+ },
+ "scalar/caps/cap_77.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/cap_77.json",
+  "bytes": 6854,
+  "sha256": "7656c7d5b280707ccfbc66faa5e57811900f1a1fd6ac3b8b22aceb3e4ea7fe5e"
+ },
+ "scalar/caps/result.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/caps/result.json",
+  "bytes": 198921,
+  "sha256": "1ba900a6a8ab7c9763f7c56788633844b0d53ccbd214c916edf4f059f84ecd17"
+ },
+ "scalar/kernel.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/kernel.json",
+  "bytes": 15313,
+  "sha256": "0fd59e67c3c9b213cfdb03bfd9002063405bb0640e2b785b67217fd95eb3ae5f"
+ },
+ "scalar/repaired.json": {
+  "url": "https://raw.githubusercontent.com/alexlegeartis/SpherePackings/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117/scalar/repaired.json",
+  "bytes": 2249807,
+  "sha256": "b077d0ab4c0baeb804fbb1c261d07abd1e83eb4c750aaf6023c0fabf528e9981"
+ }
+}
