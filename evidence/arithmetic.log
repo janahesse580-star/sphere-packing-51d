@@ -1,0 +1,54 @@
+== verify.py --bound-only ==
+PASS   30 PSD blocks and six exterior signs [(49, 8), (66, 9), (39, 7), (58, 8), (93, 11), (95, 11)]
+PASS   degree 115, frequency, tail, contact (286, 19, 256) (246, 18, 256) (36, 13)
+PASS   candidate upper numerator 137005915158352377127049796865432314639 denominator 10^45
+PASS   cyclic cube, nodes, leaves, depth 9715 4858 29
+       unscaled upper numerator -5591536013111926018784338161 denominator 2^168
+       seconds (timing only) 16.26
+PASS   all exact finite conditions for the dimension-51 upper bound
+
+== verify.py ==
+PASS   30 PSD blocks and six exterior signs [(49, 8), (66, 9), (39, 7), (58, 8), (93, 11), (95, 11)]
+PASS   degree 115, frequency, tail, contact (286, 19, 256) (246, 18, 256) (36, 13)
+PASS   previous contact, outside pieces, final ray (24, 7) [(6, 5), (34, 17), (6, 5), (30, 15), (1, 0), (6, 5), (28, 14), (8, 7), (27, 15), (7, 6), (28, 16), (6, 5), (27, 14), (1, 0), (6, 5), (24, 12), (1, 0), (7, 6), (22, 11)] (57, 11, 256)
+PASS   gap > 6166383065885675104730695317970768 * 10^-45, percent in (450061, 450062) * 10^-8
+PASS   gap > 6166286859465508641049846373285637 * 10^-45, percent in (450054, 450055) * 10^-8
+PASS   open cells, units 10^-45
+        original    (137012081541418262802154527560750285407, 137012081541418262802154527560750285408)
+        recentered  (137012081445211842635690846711805600276, 137012081445211842635690846711805600277)
+        candidate   (137005915158352377127049796865432314638, 137005915158352377127049796865432314639)
+PASS   cyclic cube, nodes, leaves, depth 9715 4858 29
+       unscaled upper numerator -5591536013111926018784338161 denominator 2^168
+       seconds (timing only) 16.14
+PASS   all exact finite conditions for the dimension-51 upper bound and comparisons
+
+== audit/link.py ==
+PASS   PackingM/Matrix51 30 extended Gram blocks and six angular polynomials
+PASS   PackingStudy/Matrix51 30 extended Gram blocks and six angular polynomials
+PASS   232 candidate coefficients, gain, origin entries, shrink and cost
+PASS   144 previous coefficients and both previous origin costs
+PASS   11 exact charged shells, cap polynomials, code bounds and total
+PASS   vendored source and notices
+
+== audit/tests.py ==
+PASS   fixed-point diagnostics, 3040 products and 76 inverse roots
+REJECT wrong hash
+REJECT nonpositive interior
+REJECT zero at a shared endpoint
+REJECT negative tail
+REJECT indefinite harmonic block
+REJECT wrong dimension
+REJECT reversed Fourier sign
+REJECT erased origin vector
+REJECT wrong Fourier factor
+REJECT off-by-one spherical-code bound
+REJECT reversed cost ordering
+REJECT positive cyclic form
+PASS   12 negative controls
+
+== audit/closed_form.py ==
+PASS   k = 7, root bracket 23318689/50000000 46637379/100000000
+PASS   radius intervals 6 maximum depth 5
+       least lower endpoint rounded down in units of 10^-15 248802688
+PASS   the specified closed-form objective exceeds 2e-7 for every 1 < R < 2
+

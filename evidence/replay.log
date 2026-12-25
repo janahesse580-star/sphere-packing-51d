@@ -1,0 +1,28 @@
+proof.ndjson 470387210 SHA256 c3e1f087f0a260a16410356c0e808ac610ab6319e096918a22a254fb18bcd8d9
+File declarations and grouped count 61830 61827
+Mode main arguments ['--from-export']
+main executable SHA256 6ac59530eeda119928eb40c3419ed5a3d56977483f900797986c921108fb32f1
+main exit 0 seconds 804.74 log bytes 41
+Lean default kernel accepts the solution
+PASS requested replays ['main']
+
+proof.ndjson 470387210 SHA256 c3e1f087f0a260a16410356c0e808ac610ab6319e096918a22a254fb18bcd8d9
+File declarations and grouped count 61830 61827
+Mode ron arguments ['--verified', '--jobs=3', '--progress=120s']
+ron executable SHA256 fa034d5ceb8855dcac7cd3491039856d4706d19fc47a9231033c1e5d9a33bd86
+ron exit 0 seconds 158.25 log bytes 546
+con-ron: reading "proof.ndjson"
+con-ron: parse done: 61830 fold records — the file's 61830, 0 built-in prelude records synthesised; store 8258088 expression, 3270 level, 380753 name nodes t=4.371s (parse 4.371s)
+con-ron: checking: 61830 declarations on 3 workers t=4.371s
+con-ron: check 60819 (98%) t=124.530s
+con-ron: check done: 61830 declarations t=158.210s (check 153.839s)
+con-ron: done: parse 4.371s, check 153.839s, 3 workers t=158.210s
+con-ron: accepted 61830 declarations (--verified)
+PASS requested replays ['ron']
+
+proof.ndjson 470387210 SHA256 c3e1f087f0a260a16410356c0e808ac610ab6319e096918a22a254fb18bcd8d9
+File declarations and grouped count 61830 61827
+Mode nanoda arguments []
+nanoda executable SHA256 ac14def6f26ff4d8a3e3ddae79f638bb8e92037658b73d68c1a6239db6c0c6e8
+nanoda exit 0 seconds 341.62 log bytes 0
+PASS requested replays ['nanoda']

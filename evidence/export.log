@@ -1,0 +1,13 @@
+Export 17 root theorems in 28.06 s
+Metadata {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d", "version": "4.37.0"}}
+Bytes 470387210 SHA256 c3e1f087f0a260a16410356c0e808ac610ab6319e096918a22a254fb18bcd8d9
+Lines 8668967 definitions 12194 theorems 48553 last SpherePacking51.arbitrary
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Coverage roots 17 of 17
+Coverage unrestricted 5 of 5
+Coverage new 17 of 17
+Coverage partition 647 of 647
+Coverage previous 9 of 9
+Coverage shells 53 of 53
+Coverage objects 10 of 10
+PASS closure 758 tracked declarations in 8.45 s

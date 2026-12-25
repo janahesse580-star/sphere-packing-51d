@@ -1,0 +1,84 @@
+ℹ [6591/6696] Replayed PackingStudy.Origin
+info: PackingStudy/Origin.lean:114:0: 'PackingStudy.Origin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6597/6696] Replayed SpherePacking51.Minimum
+info: SpherePacking51/Minimum.lean:32:0: 'PackingStudy.Origin.minimumO51' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpherePacking51/Minimum.lean:51:0: 'PackingStudy.Origin.minimumN51' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6784/6924] Replayed MPlus.Shrink
+info: MPlus/Shrink.lean:61:0: 'MPlus.scaled_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/Shrink.lean:62:0: 'MPlus.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/Shrink.lean:63:0: 'MPlus.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/Shrink.lean:64:0: 'MPlus.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/Shrink.lean:65:0: 'MPlus.new_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6796/6924] Replayed PackingM.Upper
+info: PackingM/Upper.lean:70:0: 'PackingM.Dyadic.J.Holds.nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingM/Upper.lean:71:0: 'PackingM.Dyadic.J.Holds.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingM/Upper.lean:72:0: 'PackingM.Dyadic.J.Tests.inherit_under' does not depend on any axioms
+ℹ [6818/6924] Replayed PackingM.Interior
+info: PackingM/Interior.lean:66:0: 'PackingM.Dyadic.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6874/6924] Replayed PackingM.FullCube51
+info: PackingM/FullCube51.lean:1331:0: 'PackingM.N51.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6880/6924] Replayed PackingM.Final51
+info: PackingM/Final51.lean:34:0: PackingM.N51.bound : SpherePackingConstant 51 < 137005915248560678317370152879443843879 / 10 ^ 45
+info: PackingM/Final51.lean:35:0: 'PackingM.N51.interior_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingM/Final51.lean:36:0: 'PackingM.N51.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6882/6924] Replayed MPlus.D51
+info: MPlus/D51.lean:386:0: 'MPlus.D51.factor_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/D51.lean:387:0: 'MPlus.D51.matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/D51.lean:388:0: 'MPlus.D51.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/D51.lean:389:0: 'MPlus.D51.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/D51.lean:390:0: 'MPlus.D51.charge_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/D51.lean:391:0: 'MPlus.D51.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/D51.lean:392:0: 'MPlus.D51.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MPlus/D51.lean:393:0: 'MPlus.D51.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6884/6924] Replayed PackingStudy.Comparison
+info: PackingStudy/Comparison.lean:72:0: 'PackingStudy.Review.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6925/6949] Replayed PackingStudy.Caps51_00
+info: PackingStudy/Caps51_00.lean:71:0: 'PackingStudy.Caps51.ok52' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6927/6949] Replayed PackingStudy.Caps51_01
+info: PackingStudy/Caps51_01.lean:128:0: 'PackingStudy.Caps51.ok229' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6929/6949] Replayed PackingStudy.Caps51_02
+info: PackingStudy/Caps51_02.lean:223:0: 'PackingStudy.Caps51.ok101' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6931/6949] Replayed PackingStudy.Caps51_03
+info: PackingStudy/Caps51_03.lean:287:0: 'PackingStudy.Caps51.ok176' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6933/6949] Replayed PackingStudy.Caps51_04
+info: PackingStudy/Caps51_04.lean:326:0: 'PackingStudy.Caps51.ok203' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6935/6949] Replayed PackingStudy.Allowance51
+info: PackingStudy/Allowance51.lean:217:0: 'PackingStudy.Shell51.exact_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Allowance51.lean:218:0: 'PackingStudy.Shell51.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6937/6949] Replayed PackingStudy.Fourier51
+info: PackingStudy/Fourier51.lean:310:0: 'PackingStudy.Fourier51.aa' does not depend on any axioms
+info: PackingStudy/Fourier51.lean:311:0: 'PackingStudy.Fourier51.bb' does not depend on any axioms
+info: PackingStudy/Fourier51.lean:312:0: 'PackingStudy.Fourier51.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Fourier51.lean:313:0: 'PackingStudy.Fourier51.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Fourier51.lean:314:0: 'PackingStudy.Fourier51.freq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6939/6949] Replayed PackingStudy.Earlier51
+info: PackingStudy/Earlier51.lean:122:0: 'PackingStudy.Earlier51.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Earlier51.lean:123:0: 'PackingStudy.Earlier51.original_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Earlier51.lean:124:0: 'PackingStudy.Earlier51.centered_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Earlier51.lean:125:0: 'PackingStudy.Earlier51.original_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Earlier51.lean:126:0: 'PackingStudy.Earlier51.centered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6941/6949] Replayed PackingStudy.Row51
+info: PackingStudy/Row51.lean:45:0: 'PackingStudy.Review.D51.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Row51.lean:46:0: 'PackingStudy.Review.D51.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingStudy/Row51.lean:47:0: 'PackingStudy.Review.D51.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6943/6949] Replayed SpherePacking51.Comparison
+info: SpherePacking51/Comparison.lean:31:0: 'MPlus.Review.Row51.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpherePacking51/Comparison.lean:32:0: 'MPlus.Review.Row51.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6947/6949] Replayed SpherePacking51
+info: SpherePacking51.lean:48:0: SpherePacking51.upper : SpherePackingConstant 51 < 137005915158352377127049796865432314639 / 10 ^ 45
+info: SpherePacking51.lean:49:0: SpherePacking51.arbitrary (A : Set (EuclideanSpace ℝ (Fin 51))) (r : ℝ) (hr : 0 < r)
+  (hd : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → 2 * r ≤ dist x y) :
+  limsup (fun L ↦ volume ((⋃ x, closedBall (↑x) r) ∩ closedBall 0 L) / volume (closedBall 0 L)) atTop <
+    137005915158352377127049796865432314639 / 10 ^ 45
+info: SpherePacking51.lean:50:0: SpherePacking51.comparison :
+  450061 / 10 ^ 8 < dropPct MPlus.D51.candidate D51.prior ∧
+    dropPct MPlus.D51.candidate D51.prior < 450062 / 10 ^ 8 ∧
+      450054 / 10 ^ 8 < dropPct MPlus.D51.candidate D51.adjusted ∧
+        dropPct MPlus.D51.candidate D51.adjusted < 450055 / 10 ^ 8
+info: SpherePacking51.lean:51:0: SpherePacking51.saved :
+  6166286859465508641049846373285637 / 10 ^ 45 < D51.adjusted - MPlus.D51.candidate ∧ D51.adjusted < D51.prior
+info: SpherePacking51.lean:52:0: 'SpherePacking51.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpherePacking51.lean:53:0: 'SpherePacking51.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpherePacking51.lean:54:0: 'SpherePacking51.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpherePacking51.lean:55:0: 'SpherePacking51.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6949 jobs).
