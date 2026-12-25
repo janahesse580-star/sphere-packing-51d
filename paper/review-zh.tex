@@ -1,0 +1,153 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr,xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\definecolor{ink}{HTML}{142F47}
+\definecolor{teal}{HTML}{006663}
+\definecolor{grey}{HTML}{4B6274}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={51 维一般等球堆积密度上界的严格改进},pdfauthor={janahesse580}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{ink}\small\sffamily 51 维等球堆积\quad / \quad 中文审查摘要}
+\rhead{\color{grey}\small\sffamily janahesse580}
+\lfoot{\color{grey}\footnotesize\sffamily 研究预印本\quad / \quad 2026 年 12 月 25 日}
+\rfoot{\color{teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.44}
+\raggedbottom
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[1]{#2}{chapter.\thepage}{\color{teal}\sffamily\bfseries\small #1\par}\vspace{2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\parttitle}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries #1\par}\nopagebreak}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\prior}{https://github.com/alexlegeartis/SpherePackings}
+\begin{document}
+\topic{01 \quad 结论与署名}{51 维一般等球堆积密度上界的严格改进}
+\textbf{janahesse580}\qquad
+\href{https://github.com/janahesse580-star/sphere-packing-51d}{英文论文、精确数据、验证程序及 Lean 4 源码}
+
+在 $\R^{51}$ 中任取半径 $r>0$ 和球心集合 $A$，只要求不同球心间距至少为
+$2r$。将闭球并集在半径 $L$ 的观察球内所占的体积分数取上极限，再对全部
+$(A,r)$ 取上确界，记为 $\Delta_{51}$。本工作证明
+\[
+\boxed{\displaystyle
+\Delta_{51}<\frac{137005915158352377127049796865432314639}{10^{45}}
+<1.37005915158353\times10^{-7}.}
+\]
+这个结论包括非周期堆积。无需假定密度极限存在，也无需假定最优密度能被某个堆积达到。
+
+\parttitle{对照的三个数}
+Kravatskiy 的\href{\prior/tree/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117}{公开证明}标示上界 $1.37012082\times10^{-7}$。下表用原始精确数据重建它的实际目标值，并单独检查把旧角核原点费用降到固定矩阵和固定向量下最小值的情形。每行目标值 $U$ 都满足 $k<10^{45}U<k+1$。
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+证书 & 严格下端点的整数 $k$\\
+\midrule
+原公开证书 & $137012081541418262802154527560750285407$\\
+收紧原点的旧证书 & $137012081445211842635690846711805600276$\\
+本工作 & $137005915158352377127049796865432314638$\\
+\bottomrule
+\end{tabular}
+\end{center}
+相对旧证书的降幅严格介于 $0.00450061\%$ 和 $0.00450062\%$ 之间。相对收紧后的旧证书，降幅仍介于 $0.00450054\%$ 和 $0.00450055\%$ 之间。表内的下端点只用于比较证书目标值。用较强的旧证书下端点减去新上端点，还得到如下严格差值。
+\[
+ U_{\rm centered}-U_{\rm new}>6166286859465508641049846373285637\times10^{-45}.
+\]
+这个比较并未给出任何具体堆积的密度下界。
+
+\parttitle{贡献范围}
+三点循环条件来自 \href{https://arxiv.org/abs/2206.15373}{Cohn、de Laat、Salmon 的论文}第 2.2 节公式 (2.4)。本工作沿用 Kravatskiy 的角核矩阵和三个径向幂次，重新选择 115 次傅里叶多项式对、整体增益和原点向量，使正的球壳补偿可以全部去掉。新证书改善了上述两项对照。本文没有确定最优密度，也不主张已穷尽全球所有成果。
+
+\topic{02 \quad 几何与分析}{从三点不等式到任意堆积}
+\parttitle{有限集中的重复点}
+缩放使最小容许球心距为 $\rho=\sqrt{22/\pi}$。设 $f$ 是实偶 Schwartz 函数，
+$\widehat f\ge0$，$b=\widehat f(0)>0$。傅里叶变换采用
+$e^{-2\pi i\langle x,\xi\rangle}$。令 $K$ 是定义在原点与长度至少为 $\rho$ 的向量上的实对称半正定核。记
+\[
+ S=K(0,0),\qquad D(u)=2K(0,u)+K(u,u).
+\]
+对三个互异球心 $x,y,z$，记 $T(x,y,z)$ 为 $K(y-x,z-x)$ 对三个锚点的循环和。几何验证给出 $T\le0$。固定锚点，把每个球心相对它的位移代入核矩阵，取全一向量的二次型后再对锚点求和。若有限球心集为 $C$，$N=|C|$，则
+\[
+ 0\le NS+\sum_{x\ne y}D(y-x)+2\sum_{\{x,y,z\}\subset C}T(x,y,z).
+\]
+末项只取无序的三元子集。每个锚点有两种排列。恰有两个点重合时，分别贡献一个对角项和两个原点交叉项。因此 $\sum_{x\ne y}D(y-x)\ge-NS$。
+
+若在每个锚点都有 $\sum_{y\ne x}(f+D)(y-x)\le E$，便得到
+\[
+ \sum_{x,y\in C} f(y-x)\le N M,\qquad M=f(0)+S+E.
+\]
+新证书逐点保证 $f+D\le0$，可取 $E=0$。旧证书须保留按球壳计数的 $E$。具体做法是把 633 个原始分段中所有正的补偿项取出，再独立检查对应的 11 个球壳和其间所有空隙。共享端点允许重复计入正的费用。
+
+\parttitle{边界误差怎样消失}
+取观察球内的球心计数测度和半径 $L+h$ 的球内体积测度。傅里叶反演和
+$\widehat f\ge0$ 给出相应能量的柯西不等式。令
+$\epsilon=\int_{\|x\|>h}|f(x)|\,dx<b$，$V_L$ 为观察球体积，则
+\[
+ \frac{N}{V_L}\le\frac{M}{(b-\epsilon)^2}
+ \left[b+\epsilon+\|f\|_1\left((1+h/L)^{51}-1\right)\right].
+\]
+先固定 $h$ 令 $L$ 趋于无穷，再令 $h$ 趋于无穷。计算覆盖体积时只需把球心观察半径增加 $\rho/2$。这给出统一上界 $V_{\rho/2}M/b$。Lean 证明则通过周期化、泊松求和和周期逼近得到同一结论，并处理开球与闭球密度相等的问题。
+
+\topic{03 \quad 精确验证}{检查符号与归一化}
+\parttitle{零点和角度}
+取 $X=\pi\|x\|^2$，$a=X/22$，$R=19/13$，$\beta(a)=(R-a)_+/(R-1)$，
+$H(a)=(\beta(a)^6,\beta(a)^{10},\beta(a)^{14})^{\mathsf T}$。归一化球谐矩阵多项式
+$U(u)=\sum_{\ell=0}^{29}M_\ell G_\ell(u)$ 的每个 $M_\ell$ 都半正定，且 $M_0$ 正定。
+非零向量间的核为 $tH(a_x)^{\mathsf T}U(\cos\theta)H(a_y)$。
+原点交叉项为 $t z^{\mathsf T}H(a_x)$，原点费用恰取
+$t z^{\mathsf T} M_0^{-1}z$。这个等式由舒尔补给出，直接检查扩充块的全部主子式可复核。
+
+从初始向量出发，乘以 $499999999832653/500000000000000$，原点费用按比例的平方下降。三点互异时角核没有改变。重复点条件重新独立检查，不能只凭费用下降推断证书仍然成立。
+
+\parttitle{三点约束的全域证明}
+按归一化边长平方排序为 $a\le b\le c$。若 $b\ge R$，三个核项全部消失。若 $b<R\le c$，只需检查最大边对应的项，其角余弦不超过 $1/2$。固定该角后，另两个变量构成双二次多项式，六个不同的 Bernstein 控制系数均严格为负。
+
+在 $c<R$ 时写 $(\beta(a),\beta(b),\beta(c))=(r,rv,rvw)$。消去正的共同因子后，整个闭立方体 $[0,1]^3$ 上的式子都有定义。验证程序用二阶多项式加绝对误差界处理每个长方体。平方项的系数取正部，多重仿射部分取八顶点最大值，其余误差向上取整。104 位定点计算覆盖 4858 个最终区域，最大深度 29，统一上界严格为负。Lean 使用独立划分及整数证明项。
+
+\parttitle{径向条件和奇维体积}
+验证器重建 $e^{-X}P(X)$ 及其傅里叶变换 $e^{-Y}Q(Y)$。用多项式部分和与二分法验证频域非负和支撑外的空间符号，超过 256 后用平移后的系数符号控制整条射线。接触区间先证明指数前的整体因子非负，再乘以指数级数下界。令 $T=M/b$，奇维体积公式为
+\[
+ (V_{\rho/2}T)^2=\frac{22^{51}}{\pi}
+ \left(\frac{2\cdot26!}{52!}T\right)^2 .
+\]
+通过反正切交错级数夹住 $\pi$，再平方比较整数端点，最终不等式不依赖浮点舍入。
+
+\topic{04 \quad 可复现性}{如何复核与理解查新结论}
+\parttitle{从归档根目录执行}
+Python 3.11 或更高版本即可复算，无需安装数学库。不要使用 \code{-O}。
+\begin{center}
+\small
+\begin{tabular}{@{}p{.49\linewidth}p{.46\linewidth}@{}}
+\toprule
+命令 & 检验范围\\
+\midrule
+\code{python -B -S verify.py --bound-only} & 只读新界的两个输入文件，含完整循环和检验。\\[4pt]
+\code{python -B -S verify.py} & 加入旧证书和收紧后的比较，全程离线。\\[4pt]
+\code{python -B -S audit/tests.py} & 错维、负主子式、错误球码数、失效尾部等 12 项负例。\\[4pt]
+\code{python -B -S audit/link.py} & 将 Python 与 Lean 的两套系数表示逐项核对。\\[4pt]
+\code{python -B -S audit/bind.py --fetch} & 可选联网核对公开来源的 16 个输入文件，校验后重新转换。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\parttitle{Lean 4 的证明边界}
+进入 \code{formal} 目录，按说明准备 Lean 4.37.0 和锁定的 mathlib。
+运行 \code{python -B -S build.py --cache}。主文件
+\code{SpherePacking51.lean} 给出堆积常数的严格界和直接量化任意闭球堆积的定理。
+另两项定理核验降幅与绝对差。四项定理仅用
+\code{propext}、\code{Classical.choice} 和 \code{Quot.sound}。
+
+本版从无本项目编译产物的目录构建 141 个源文件，导出 17 项定理及其依赖，分别交由
+\code{leanchecker}、\code{con-ron} 和 \code{nanoda} 复核。导出文件摘要与运行记录见
+\code{evidence/}。历史来源和查新范围需另行核对，见 \code{docs/priority.md}。
+
+\parttitle{截至 2026 年 12 月 25 日的比较}
+Kravatskiy 的\href{\prior/blob/f9bbca3fdd4734ee73628494690a8cec1e111622/NUMERICAL_BENCHMARKS49_96.md\#L71}{公开表格}仍保留原 51 维证书。对同一仓库两层球壳更新中的 45 个更高维函数直接限制到 51 维，并收紧常数块，都没有得到比本稿更小的目标值。该复查只针对这些指定函数。更灵活的优化及未被检索到的结果仍可能改变优先权判断。
+
+\textbf{披露。}本稿为研究预印本，尚未经外部同行评审。OpenAI Codex 深度参与检索、推导、程序、验证和写作。上游 Lean 代码的署名和许可随源码提供。
+\end{document}

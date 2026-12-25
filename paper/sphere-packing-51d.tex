@@ -1,0 +1,640 @@
+% Compile with two passes of XeLaTeX or one invocation of Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,microtype,xcolor,fancyhdr,enumitem,xurl}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{navy}{HTML}{142F47}
+\definecolor{sea}{HTML}{006663}
+\definecolor{slate}{HTML}{4B6274}
+\hypersetup{pdftitle={A certified three-point upper bound for sphere packing in dimension 51},
+ pdfauthor={janahesse580},linkcolor=sea,urlcolor=sea,citecolor=sea}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{navy}Sphere packing in dimension 51}
+\rhead{\sffamily\small\color{slate}janahesse580}
+\lfoot{\sffamily\footnotesize\color{slate}\nouppercase{\leftmark}}
+\rfoot{\sffamily\small\color{navy}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\sph}{\mathbb S^{50}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sourceurl}{https://github.com/alexlegeartis/SpherePackings}
+\newcommand{\oururl}{https://github.com/janahesse580-star/sphere-packing-51d}
+\newcommand{\Krow}{137005915158352377127049796865432314639}
+\newcommand{\Nrow}{137005915158352377127049796865432314638}
+\newcommand{\Orow}{137012081541418262802154527560750285407}
+\newcommand{\Crow}{137012081445211842635690846711805600276}
+\newcommand{\heading}[1]{\clearpage\section{#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=4pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\linespread{1.095}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\sffamily\small\color{sea}DISCRETE GEOMETRY \quad $\cdot$ \quad RESEARCH PREPRINT \quad $\cdot$ \quad 25 DECEMBER 2026\par}
+\vspace{5mm}
+{\LARGE\bfseries\color{navy}A certified three-point upper bound for\\[3pt]
+sphere packing in dimension 51\par}
+\vspace{4mm}
+{\large janahesse580\par}
+\vspace{1mm}
+{\small\href{\oururl}{Proof, rational data and independent verifier on GitHub}\par}
+\end{center}
+
+\begin{abstract}
+We prove an upper bound on the density of arbitrary congruent-ball packings in
+$\R^{51}$. We retain the angular data of Kravatskiy's three-feature kernel and
+replace its radial Fourier pair by a degree-115 pair. A change in the origin
+feature reduces the diagonal cost. The new certificate needs no positive shell
+allowance. We improve the earlier certificate by more than $0.00450061\%$,
+and still by more than $0.00450054\%$ after tightening its origin cost.
+We give a finite proof with rational inequalities and an end-to-end Lean~4 proof.
+\end{abstract}
+
+\section{Result and scope}\label{sec:result}
+Write $B_L(x)$ for the closed radius-$L$ ball and $B_L=B_L(0)$. For centers
+$A\subset\R^{51}$ at pairwise distances at least $2r$, $r>0$, put
+\[
+ \overline\delta(A,r)=\limsup_{L\to\infty}
+ \frac{\vol\big(B_L\cap\bigcup_{a\in A}B_r(a)\big)}{\vol(B_L)},
+ \qquad \Delta_{51}=\sup_{A,r}\overline\delta(A,r).
+\]
+\begin{theorem}\label{th:main}
+For the unrestricted sphere-packing density,
+\[
+ \boxed{\displaystyle
+  \Delta_{51}<\frac{\Krow}{10^{45}}
+  <1.37005915158353\cdot 10^{-7}.}
+\]
+\end{theorem}
+The strict inequality holds for the supremum itself. We obtain a common
+upper bound strictly below the displayed rational. No limit of densities,
+attaining configuration, or periodicity is assumed.
+
+Kravatskiy~\cite{K} reported the unrestricted bound
+$\Delta_{51}<1.37012082\cdot10^{-7}$.
+Section~\ref{sec:old} reconstructs the cost before rounding and also removes
+the slack in its constant block. Section~\ref{sec:compare} compares the
+resulting bounds using exact rational intervals. All percentages compare
+upper bounds. They quantify neither a change of density of a packing nor
+the gap to optimality.
+
+\medskip
+\noindent\textbf{Contribution.}
+The Fourier method follows Cohn and Elkies~\cite{CE}. The cyclic inequality comes from Cohn, de Laat and Salmon~\cite[\S2.2, (2.4)]{CDS}.
+The angular matrices and compact profiles are inherited from~\cite{K}.
+Our contribution is the radial and origin data, the resulting strict improvement,
+and its verification. We make no claim of an optimal density or of exhaustive
+priority.
+
+\heading{A finite inequality for arbitrary packings}\label{sec:energy}
+Use $\widehat f(\xi)=\int_{\R^{51}} f(x)e^{-2\pi i\ip{x}{\xi}}\,dx$.
+By scaling we can prescribe the minimum allowed distance $\rho>0$.
+Write $V_L=\vol(B_L)$, $v=V_{\rho/2}$. The next criterion also admits a
+positive allowance $E$ for the earlier certificate.
+
+\begin{lemma}\label{lem:finite}
+Let $f$ be real, even and Schwartz, with $\widehat f\ge0$ and
+$b=\widehat f(0)>0$. Let $K$ be a real symmetric positive semidefinite
+kernel on $\{0\}\cup\{x:\norm{x}\ge\rho\}$. Put
+$S=K(0,0)$ and $D(x)=2K(0,x)+K(x,x)$. For any three distinct points with
+all pairwise distances at least $\rho$, assume
+\begin{equation}\label{eq:cyclic}
+ T(x,y,z)=K(y-x,z-x)+K(x-y,z-y)+K(x-z,y-z)\le0 .
+\end{equation}
+Suppose that for every finite $\rho$-separated set $C$ and every $x\in C$,
+\begin{equation}\label{eq:budget}
+ \sum_{y\in C\setminus\{x\}}\big(f(y-x)+D(y-x)\big)\le E
+\end{equation}
+with the same $E\ge0$. Then $\Delta_{51}\le v(f(0)+S+E)/b$.
+\end{lemma}
+
+\begin{proof}
+Let $N=|C|$. At each anchor $x$, evaluate the Gram form on the vectors
+$y-x$ with all coefficients one. Group the ordered triples by equality pattern.
+\begin{align*}
+ 0 &\le \sum_{x,y,z\in C}K(y-x,z-x)\\
+   &= NS+\sum_{x\in C}\sum_{y\ne x}D(y-x)
+      +2\sum_{\{x,y,z\}\subset C,\ |\{x,y,z\}|=3} T(x,y,z).
+\end{align*}
+For each ordered pair, $y=z$ contributes one diagonal and $x=y$ or $x=z$
+contributes two origin terms after relabeling. For each unordered triple the
+two orders at a given anchor agree by symmetry. Hence $\sum D\ge-NS$.
+Equation~\eqref{eq:budget} yields
+\begin{equation}\label{eq:finite}
+  \sum_{x,y\in C} f(y-x)\le NM,\qquad M=f(0)+S+E .
+\end{equation}
+
+Take $C=A\cap B_L$. Separation makes this set finite by comparison with
+disjoint open balls. For $h>0$, let $\mu$ count $C$ and let $\nu$ be Lebesgue
+measure on $B_{L+h}$. Define
+\[
+ I(\sigma,\tau)=\iint f(y-x)\,d\sigma(x)\,d\tau(y).
+\]
+Fourier inversion expresses this form as an inner product of Fourier
+transforms with weight $\widehat f$. Fubini applies since the measures are
+finite and $\widehat f$ is integrable. Thus $I(\mu,\nu)^2\le
+I(\mu,\mu)I(\nu,\nu)$.
+Choose $h$ with $\epsilon=\int_{\R^{51}\setminus B_h}|f|<b$.
+For every $x\in B_L$ the inner integral against $\nu$ lies in
+$[b-\epsilon,b+\epsilon]$ because $B_h(x)\subset B_{L+h}$.
+
+\clearpage
+On the remaining annulus it is bounded in absolute value by $\norm{f}_1$.
+Consequently,
+\begin{align*}
+ N^2(b-\epsilon)^2
+   &\le I(\mu,\nu)^2\\
+   &\le NM\left((b+\epsilon)V_L+
+       \norm{f}_1\left(V_{L+h}-V_L\right)\right).
+\end{align*}
+Divide by $NV_L$ when $N>0$. The resulting estimate for $N/V_L$ holds
+trivially when $N=0$, since $M\ge0$ by~\eqref{eq:finite} on a singleton.
+Now $V_{L+h}/V_L=(1+h/L)^{51}$. Take the limsup as $L\to\infty$ at
+fixed $h$, and then let $h\to\infty$. We get $\limsup N/V_L\le M/b$.
+The volume covered in $B_L$ is at most $v$ times the number of centers
+in $B_{L+\rho/2}$. This gives the asserted inequality uniformly over all
+packings, and proves the lemma.
+\end{proof}
+
+\section{The radial Fourier pair}\label{sec:radial}
+Set $d=\pi\rho^2=22$, $\alpha=51/2$, $X=\pi\norm{x}^2$ and
+$Y=\pi\norm{\xi}^2$. Then $v=(d/4)^\alpha/\Gamma(1+\alpha)$.
+Write $(a)_k=a(a+1)\cdots(a+k-1)$, with $(a)_0=1$. We use
+\begin{equation}\label{eq:lag}
+  L_j^*(X)=\sum_{k=0}^j\binom jk\frac{(-2X)^k}{(\alpha)_k},
+  \quad P=\sum_{j=0}^{115}\delta_j L_j^*,\quad
+  Q=\sum_{j=0}^{115}(-1)^j\delta_j L_j^* .
+\end{equation}
+For $f(x)=e^{-X}P(X)$ we have $\widehat f(\xi)=e^{-Y}Q(Y)$.
+Indeed, expanding the following expression gives
+\[
+ \sum_{j\ge0}\frac{(\alpha)_j}{j!}e^{-X}L_j^*(X)z^j
+  =(1-z)^{-\alpha}\exp\!\left(-\frac{1+z}{1-z}X\right).
+\]
+For real $z$ near zero, the Gaussian transform replaces $X$ by $Y$
+and $z$ by $-z$. Gaussian domination permits each fixed derivative at zero.
+This proves the identity, including the normalization of $Q(0)$.
+
+\paragraph{Exact input.}
+The data file \code{data/radial.json} lists the 116 coefficients in
+increasing order. A packed vector $[b,a_0,\ldots,a_m]$ means
+$(a_0/b,\ldots,a_m/b)$ with $b>0$. In particular
+\begin{align*}
+ P(0)&=\sum_j\delta_j
+       =23320308113725918759261/10^{24},\\
+ Q(0)&=\sum_j(-1)^j\delta_j
+       =199999999996329718895971/(2\cdot10^{23}).
+\end{align*}
+The certificate starts with these exact rational inputs. No claim about
+convergence or optimality of the search for them enters the argument.
+
+\heading{The kernel at and away from the origin}\label{sec:kernel}
+Let $G_\ell$ be the normalized zonal polynomials for $\sph$. Thus
+$G_0=1,\ G_1(u)=u$ and
+\[
+ (j+49)G_{j+1}(u)=(2j+49)uG_j(u)-jG_{j-1}(u).
+\]
+The addition theorem for spherical harmonics makes
+$G_j(\ip{\omega}{\eta})$ positive semidefinite on $\sph$ and
+$G_j(1)=1$~\cite{S}. The Lean proof uses a polynomial Gram recurrence.
+
+Let $M_\ell$ be the 30 symmetric $3\times3$ matrices in
+\code{data/angular.json}. Each packed row gives entries $11,12,13,22,23,33$
+in order. In the notation of the public kernel~\cite{K},
+\[
+ q=\frac{313408112783436268709241}{10^{14}},\qquad
+ M_\ell=\frac{c_\ell B_\ell}{q^2},\qquad
+ U(u)=\sum_{\ell=0}^{29}M_\ell G_\ell(u).
+\]
+All principal minors of each $M_\ell$ are nonnegative and
+$\det M_0>0$. These finite checks use the rational entries directly.
+Set $R=19/13$ and write
+\[
+ \beta(a)=\frac{\max(0,R-a)}{R-1},\qquad
+ H(a)=\big(\beta(a)^6,\beta(a)^{10},\beta(a)^{14}\big)\tr .
+\]
+For $x\ne0$ put $a_x=\norm{x}^2/\rho^2$ and $e_x=x/\norm{x}$.
+For $t>0$ and a vector $z$ define the kernel on the domain of Lemma~\ref{lem:finite} by
+\begin{align}
+ K(x,y)&=t H(a_x)\tr U(\ip{e_x}{e_y})H(a_y) \quad(x,y\ne0),\nonumber\\
+ K(0,x)&=K(x,0)=t z\tr H(a_x)\quad(x\ne0),\qquad
+ K(0,0)=t z\tr M_0^{-1}z .\label{eq:kernel}
+\end{align}
+For each $\ell>0$ use the tensor product of a Gram representation for
+$M_\ell$ with that for $G_\ell$, and assign zero at the origin. For $\ell=0$,
+the extended block $\left(\begin{smallmatrix}s&z\tr\\z&M_0\end{smallmatrix}\right)$
+is positive semidefinite exactly when $s\ge z\tr M_0^{-1}z$, by completing
+the square. Thus~\eqref{eq:kernel} gives a positive semidefinite kernel even
+with repeated arguments. The chosen origin entry is minimal for this fixed block.
+
+\paragraph{New parameters.}
+The seed vector in \code{radial.json}, before dividing by $q$, is
+\[
+ b_*=\frac1{250000000000000000}
+ \begin{pmatrix}
+ -16793372712297014\\-150639001001953765\\-251317885068325250
+ \end{pmatrix}.
+\]
+For the new bound take
+\begin{equation}\label{eq:params}
+ t=\frac{49835814716100829}{50000000000000000},\qquad
+ \lambda=\frac{499999999832653}{500000000000000},\qquad
+ z=\frac{\lambda}{q} b_* .
+\end{equation}
+The replacement of $b_*/q$ by $z$ multiplies the origin cost by
+$\lambda^2$. The distinct-point inequality is independent of $z$.
+The repeated-point test requires a fresh check, given in Section~\ref{sec:sign}.
+
+\heading{Reduction of the cyclic sign to a cube}\label{sec:cube}
+For a triangle of centers, let $1\le a\le b\le c$ denote its squared
+side lengths divided by $\rho^2$. Write $A,B,C$ for the opposite
+\emph{cosines}, so that, for example, $C=(a+b-c)/(2\sqrt{ab})$. Put
+\[
+ V(u)=(1,u,u^2)\tr,\qquad F(s,u,v)=V(u)\tr U(s)V(v).
+\]
+In this section a zero profile means that the whole kernel term containing
+it vanishes, including at the cutoff itself.
+
+\subsection{A side at or beyond the cutoff}
+If $b\ge R$, every term in~\eqref{eq:cyclic} has a zero profile. If
+$b<R\le c$, only the term with cosine $C$ can survive. We have
+$a+b-c\le a\le\sqrt{ab}$ and therefore $-1\le C\le1/2$.
+On this interval all six distinct tensor Bernstein coefficients
+\begin{equation}\label{eq:controls}
+ \sum_{i=0}^{p}\sum_{j=0}^{q'}
+ \frac{\binom pi\binom {q'}j}{\binom2i\binom2j} U_{i+1,j+1}(s),
+ \qquad 0\le p\le q'\le2 ,
+\end{equation}
+are strictly negative. To verify this, take their negatives on
+$s=-1+3x/2$ and apply the interval test of Section~\ref{sec:sign}.
+The six leaf counts in lexicographic order are $49,66,39,58,93,95$.
+Indeed, the identity
+\[
+  u^i=\sum_{p=i}^2\frac{\binom pi}{\binom2i}
+             \binom2p u^p(1-u)^{2-p}
+\]
+yields~\eqref{eq:controls}. The tensor basis is nonnegative and sums to one,
+so $F(s,u,v)<0$ for $0\le u,v\le1$. This proves the exterior case.
+
+\subsection{All three sides below the cutoff}
+When $c<R$, write
+\[
+ \beta(a)=r,\qquad \beta(b)=rv,\qquad \beta(c)=rvw ,
+ \qquad u_1=r^4,\quad u_2=(rv)^4,\quad u_3=(rvw)^4 .
+\]
+The ordered positive profiles give $0<r,v,w\le1$. On dividing the cyclic
+sum by $t\beta(a)^6\beta(b)^6>0$, the inequality to prove becomes
+\begin{equation}\label{eq:cube}
+ \Phi= F(C,u_1,u_2)+w^6 F(B,u_1,u_3)+(vw)^6 F(A,u_2,u_3)\le0 .
+\end{equation}
+We check the continuous expression on the entire closed unit cube. The side
+$a$ is $1+\tfrac6{13}(1-r)$, and similarly for $b,c$ with $rv,rvw$.
+All three sides stay in $[1,R]$. At the added boundary points we evaluate
+the extended expression directly, without dividing by a vanishing quantity.
+
+\heading{A rational proof of the cube inequality}\label{sec:jets}
+\begin{proposition}\label{prop:cube}
+On the closed unit cube, the function defined in~\eqref{eq:cube} satisfies
+\[
+ 2^{168}\Phi(r,v,w)\le -5591536013111926018784338161.
+\]
+\end{proposition}
+\begin{proof}
+We give the enclosure argument and report the finite calculation
+implemented in \code{cube.py}. On each box, rescale the three coordinates
+to $u\in[-1,1]^3$. Represent a function by a constant, a linear form, a
+quadratic and an error of absolute value at most $e$. All coefficients and
+errors are in units of $1/S_*$, $S_*=2^{104}$. In the formulas below the
+letters denote the real values after dividing by $S_*$.
+
+For products of two such expressions with constants $a,b$, let $l_i$ be
+the sum of absolute linear coefficients, and $h_i$ the analogous sum for
+the quadratics plus $e_i$. Keep degrees at most two and bound the remaining
+error by
+\[
+ |a|e_2+|b|e_1+l_1h_2+h_1(l_2+h_2).
+\]
+This follows by expanding and using $|u_i|\le1$. Round the bound upward
+and add $10/S_*$ for the ten rounded coefficients. For composition at
+constant $a$, retain the second Taylor polynomial, enclosing its coefficients
+separately. Add $m_3(l_1+h_1)^3$, where $m_3$ bounds $|f'''|/6$ on the
+segments joining $a$ to the true inputs. For $x^{-1/2}$, both the side and
+the checked constant are at least one, so $m_3=5/16$ suffices. Integer
+square roots bound the three Taylor coefficients within one unit each.
+
+For the entries of $U$, first rescale by $2^{64}$. The verifier may translate
+both profile arguments of $F$ by one, with a matching exact coefficient
+change. Translate each angular polynomial to a nearest multiple of $1/32$
+to its argument's constant. If $a_k$ are the translated coefficients and
+$D_*$ bounds the distance to this multiple, use
+\[
+ m_3=\sum_{k=3}^{29}\binom k3 |a_k|D_*^{k-3}.
+\]
+Each tabulated coefficient has at most one unit of error. A simultaneous
+Horner recurrence propagates absolute errors for value, derivative and
+half the second derivative, adding one unit for each rounded product.
+
+Finally, bound each square term by the positive part of its coefficient.
+The remaining polynomial is multi-affine and its maximum occurs at a vertex.
+Add the error. Bisect a longest side, using the first in a tie, until the
+longest width is at most $1/4$ and this upper bound is strictly negative.
+The run visits $9715$ nodes with $4858$ leaves and maximum depth $29$.
+The largest integer upper bound, divided by $2^{104+64}$ to undo both
+scales, gives the claim. All subdivisions are closed and cover their parent.
+\end{proof}
+
+\heading{Scalar inequalities and the new bound}\label{sec:sign}
+\subsection{A test using partial sums}
+For $p(x)=\sum_{i=0}^m a_i x^i$ put $s_k=\sum_{i=0}^k a_i$. The identity
+\[
+ p(x)=(1-x)\sum_{k=0}^{m-1}s_kx^k+s_mx^m
+\]
+proves positivity on $[0,1]$ if every $s_k\ge0$ and $a_0,s_m>0$.
+If the test fails, bisect and apply it to $2^mp(x/2)$ and
+$2^mp((1+x)/2)$. The algorithm rejects a nonpositive endpoint or any
+unresolved piece. To treat a ray $[a,\infty)$, choose $b>a$ with
+$p(b)>0$ and all coefficients of $p(b+x)$ nonnegative, then check
+$[a,b]$ by affine substitution. All checks are over integers after
+a positive common scaling.
+
+\subsection{Contact and the two rays}
+Put $L=d(R-1)=132/13$ and $h(u)=(u^6,u^{10},u^{14})\tr$.
+With $z$ from~\eqref{eq:params}, let
+\[
+ W_z(u)=-2z\tr h(u)-h(u)\tr U(1)h(u).
+\]
+The coefficients through degree five vanish and the interval test gives
+$W_z(u)/u^6>0$ on $[0,1]$, interpreted as a polynomial at zero.
+For $X=d+Lx$ the repeated-point inequality
+$f+D\le0$ becomes $P(X)\le t e^X W_z(1-x)$. Write
+$E_k(y)=\sum_{i=0}^k y^i/i!$. Since the whole multiplier is nonnegative,
+we may use $E_{170}(d)E_{120}(Lx)\le e^X$, irrespective of signs of the
+individual coefficients of $W_z(1-x)$. The three strict tests are
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Positive polynomial and domain & Leaves & Max.\ depth\\
+\midrule
+$Q(Y)$ on $[0,256]$ & 286&19\\
+$-P(X)$ on $[418/13,256]$ & 246&18\\
+$t E_{170}(d)E_{120}(Lx)W_z(1-x)-P(d+Lx)$ on $[0,1]$ &36&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rays beyond 256 pass the coefficient test. These checks include
+the cutoff, where $H=0$. Thus Lemma~\ref{lem:finite} applies with $E=0$,
+using Section~\ref{sec:cube} and Proposition~\ref{prop:cube}. In particular
+\begin{equation}\label{eq:new}
+ \Delta_{51}\le U_{\rm new}:=
+ v\,\frac{P(0)+t z\tr M_0^{-1}z}{Q(0)} .
+\end{equation}
+All finite test inputs here are in \code{angular.json} and \code{radial.json}.
+No input from the reconstruction of the old bound is needed for~\eqref{eq:new}.
+
+\heading{Reconstructing the comparator}\label{sec:old}
+Use the same $d,R,M_\ell$ and set $t=1$. The earlier origin vector
+$z_0$ already includes division by $q$ in \code{comparison.json}. Write
+$s_0=z_0\tr M_0^{-1}z_0$. The original charge in~\cite{K} is
+$s_{\rm pub}=s_0+10^{-9}$ exactly. Both choices extend the fixed constant
+block and give the same $D(x)$ off zero. In particular the same cyclic
+sign and neighbor estimates apply.
+
+\paragraph{Fourier pair.}
+The prior frequency polynomial $Q_0$ is the product of 36 factors of degrees
+one and two with constant term one. The file stores each vector of nonconstant
+coefficients in increasing order. A linear factor has positive slope. A quadratic
+has positive leading coefficient and nonpositive discriminant. Thus $Q_0\ge0$
+on the positive ray and $Q_0(0)=1$. Define $P_0$ by
+\begin{equation}\label{eq:prev}
+ [X^i]P_0=(-1)^i\sum_{j=i}^{71}\binom ji(\alpha+i)_{j-i}[Y^j]Q_0 .
+\end{equation}
+Indeed, differentiate the Fourier transform of $e^{-aY}$ with respect to $a$
+at one, or expand $(1-z)^{-\alpha}\exp(-X/(1-z))$ in powers of $z$.
+This gives the transform of $e^{-Y}Q_0(Y)$, and inversion gives the
+required pair. In sign tests only, round each coefficient of $P_0$ upward
+to a multiple of $2^{-1300}$, obtaining $\overline P_0\ge P_0$ for $X\ge0$.
+
+\paragraph{Paid shells.}
+The previous residual can be positive outside the kernel support. On
+$[d,dR]$, use the contact test with $\overline P_0,z_0,t=1$.
+It closes in 24 leaves. Beyond $dR$, the file lists eleven intervals
+$[l_j,r_j]$ with positive heights $h_j$. The checks prove, for
+$x\in[0,1]$ and $g_j=r_j-l_j$,
+\[
+ \overline P_0(l_j+g_j x)
+  < h_j E_{360}(l_j)E_{100}(g_j x)
+  \le h_j e^{l_j+g_j x}.
+\]
+The remaining gaps pass the test for $-\overline P_0$. There are eight
+nonempty finite gaps before or between the paid intervals. The final
+ray begins at $317/4$ and the coefficient test starts at 256. Hence the
+positive residual at any neighbor is covered by the sum of the heights
+of all containing shells. A common endpoint may safely be charged twice.
+Every $X$ is nonnegative, so upward rounding preserves the direction of
+the inequalities. The shell data can be located by these exact endpoints.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$4l_j$ &139&163&164&188&213&238\\
+$4r_j$ &140&164&165&189&214&239\\
+$\deg W_j$ &31&37&37&43&48&53\\
+\midrule
+$4l_j$ &263&264&289&290&316&\\
+$4r_j$ &264&265&290&291&317&\\
+$\deg W_j$ &59&59&63&64&69&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $W_j$ denotes the spherical-code polynomial of Section~\ref{sec:compare}.
+
+\paragraph{Binding to the source.}
+The optional \code{audit/bind.py} checks the pinned hashes, accounts for
+all 633 original subdivisions and compares the two reconstructed polynomials
+coefficient by coefficient with the published data. No program from the
+comparator is run.
+
+\heading{Spherical-code bounds and exact comparisons}\label{sec:compare}
+\subsection{Counting neighbors}
+Within one charged shell $[l,r]$ write $x,y\in[l,r]$ for the two values
+of $\pi$ times the squared distance to the anchor. The cosine of the
+angle between distinct neighbors is at most
+\[
+ \frac{x+y-d}{2\sqrt{xy}}\le1-\frac{d}{2r}=:\sigma .
+\]
+Indeed, $r-l\le d$ makes both partial derivatives nonnegative. In particular,
+the directions are distinct. Each row of \code{paid} specifies
+$l,r,h,N,b$ and a polynomial $k$ by its integer coefficients.
+For $b\in\{0,1\}$ form
+\[
+ W(u)=(u-\sigma)(u+1)^b k(u)^2=\sum_j w_jG_j(u).
+\]
+Descending triangular elimination checks $w_j\ge0$, $w_0>0$ and
+$N=\lfloor W(1)/w_0\rfloor$. For $m$ directions, summing $W$ over all
+ordered pairs gives at least $w_0m^2$ by positivity and at most $mW(1)$
+by the off-diagonal sign. Thus $m\le N$. It follows that
+$E=\sum_j h_jN_j$ suffices in~\eqref{eq:budget}.
+The two previous bounds are $U_s=v(P_0(0)+E+s)/Q_0(0)$ for
+$s\in\{s_{\rm pub},s_0\}$.
+
+\subsection{Strict arithmetic}
+In each case write $U=vT$, with rational $T>0$. The half-integer gamma
+identity gives
+\begin{equation}\label{eq:odd}
+ U^2=\frac{22^{51}}{\pi}
+           \left(\frac{2\cdot26!}{52!}T\right)^2 .
+\end{equation}
+Enclose $\pi=16\arctan(1/5)-4\arctan(1/239)$ by the first 50 and 51 terms
+of each alternating series, reversing the two ends for the subtracted term.
+The identity follows from tangent addition with the angles in the first
+quadrant. Squaring integer endpoints then gives
+$k<10^{45}U<k+1$ for the following integers.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Certificate & $k$\\
+\midrule
+Published inputs, $s_{\rm pub}$ & $\Orow$\\
+Recentered, $s_0$ & $\Crow$\\
+New, \eqref{eq:new} & $\Nrow$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row with~\eqref{eq:new} proves Theorem~\ref{th:main}. To obtain
+the percentage change, cancel the common volume factor and perform
+the remaining division over the rationals. We obtain
+\[
+ 100(1-U_{\rm new}/U_s)\in
+ \begin{cases}
+ (0.00450061,0.00450062)&\text{if }s=s_{\rm pub},\\
+ (0.00450054,0.00450055)&\text{if }s=s_0 .
+ \end{cases}
+\]
+Subtracting the new upper endpoint from the tighter lower endpoint yields
+\[
+ U_{s_0}-U_{\rm new}>6166286859465508641049846373285637\cdot10^{-45}.
+\]
+
+\heading{Reproduction and formal verification}\label{sec:formal}
+\subsection{Independent arithmetic}
+The \href{\oururl}{repository} contains the mathematical inputs, source
+and commands. In a fresh checkout, \code{python -B -S verify.py} uses
+only the Python standard library. With \code{--bound-only} it omits the
+comparison data and still proves all finite hypotheses for the new bound.
+The flag \code{--skip-cube} is for diagnostics and gives only a partial check.
+The finite proof can be audited in the following order.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.31\linewidth}p{.63\linewidth}@{}}
+\toprule
+Quantity & Reconstruction or test\\
+\midrule
+$P,Q,t,z$ & \code{candidate} reads \code{delta}, \code{gain}, \code{seed} and
+\code{shrink} and uses~\eqref{eq:lag} and~\eqref{eq:params}.\\[3pt]
+$U,K(0,0)$ & \code{matrices} and \code{schur} check all principal minors and
+a vanishing determinant in the extended block.\\[3pt]
+Cyclic inequality & \code{angular} checks~\eqref{eq:controls}.
+\code{cube.prove} verifies~\eqref{eq:cube} on a fresh binary tree.\\[3pt]
+Pointwise inequalities & \code{unit}, \code{ray} and \code{contact} check the contact
+interval and both unbounded rays.\\[3pt]
+Previous certificates & \code{prior_pair}, \code{cap} and \code{comparison}
+use the factor list, shell data and two origin costs.\\[3pt]
+Final comparison & \code{enclose} and \code{prices} verify~\eqref{eq:odd},
+the strict endpoint differences and percentage intervals.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Lean proof}
+The main file \code{formal/SpherePacking51.lean} contains
+\code{SpherePacking51.upper} for the packing constant and
+\code{SpherePacking51.arbitrary} for the limsup in Section~\ref{sec:result}.
+The latter quantifies directly over a set of centers in Euclidean space, a
+positive radius and the separation condition. No certificate or analytic
+inequality is an extra hypothesis. The theorems \code{comparison} and
+\code{saved} check the stated comparisons.
+
+The formal route uses a periodic argument in place of the window estimate
+in Lemma~\ref{lem:finite}. For a period lattice of covolume $V$ with $N$
+representatives, summation of the Fourier series gives a lower bound
+$N^2\widehat f(0)/V$ for the energy per cell. Each frequency has a
+nonnegative weight times the squared modulus of the character sum.
+The cyclic orbit count and repeated-point test give the upper bound $NM$.
+The periodic density is $Nv/V$. Periodic approximation and the
+open-to-closed-ball comparison give the unrestricted conclusion.
+For the normalization, a periodization of $f$ has Fourier coefficients
+$\widehat f(\xi)/V$ on the dual lattice. The zero frequency therefore
+contributes exactly $N^2 b/V$, including the diagonal terms.
+The formal argument supplies the convergence and reindexing steps.
+
+\clearpage
+\subsection{Checks and trust boundary}
+The formal proof uses polynomial identities and positivity witnesses, and
+a certified geometric cover assembled from 324 pieces. Its subdivisions
+differ from those in \code{cube.py}. The optional script \code{audit/link.py}
+checks the two coefficient representations, including the normalization of
+the zonal polynomials, the origin features and the prior shell budget.
+
+Lean~4.37.0 reports only \code{propext}, \code{Classical.choice} and
+\code{Quot.sound} for the four final theorems. The included commands also
+export a dependency closure for separate kernel checking. This proof depends
+on the usual interpretations of the formal definitions. Identifying the
+historical input files with the publicly displayed result is a separate
+provenance check.
+
+\paragraph{Scope of the historical comparison.}
+The 25 December update~\cite{K2} retains the earlier 51-dimensional
+certificate. We checked direct restriction of the higher-dimensional
+certificates in that update to dimension 51 and found no smaller objective
+in this test. This is a comparison of particular functions. It excludes
+neither a reoptimization nor other certificates. The accompanying search
+notes state the sources, date and limitations.
+
+\paragraph{Acknowledgments and disclosure.}
+The Lean development incorporates the Cohn--Elkies formalization
+refactored by Seewoo Lee~\cite{Lee}, with its upstream notices and license.
+OpenAI's Codex provided substantial assistance with the search, mathematical
+derivations, implementation, verification and drafting. This preprint
+has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{CE}
+H.~Cohn and N.~Elkies, \emph{New upper bounds on sphere packings I},
+Ann. of Math. (2) \textbf{157} (2003), 689--714.
+\href{https://doi.org/10.4007/annals.2003.157.689}{doi:10.4007/annals.2003.157.689}.
+\bibitem{CDS}
+H.~Cohn, D.~de Laat and A.~Salmon, \emph{Three-point bounds for sphere
+packing}, \href{https://arxiv.org/abs/2206.15373}{arXiv:2206.15373}, 2022.
+\bibitem{K}
+A.~Kravatskiy, \emph{Certified joint 51D power-six upper bound},
+\href{\sourceurl/tree/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117}{SpherePackings, revision \code{1b95e843}}, 2026.
+\bibitem{K2}
+A.~Kravatskiy, \emph{Two-shell upper bounds},
+\href{\sourceurl/blob/f9bbca3fdd4734ee73628494690a8cec1e111622/research/two_shells_20261225/BOUNDS.md}{25 December table}
+and \href{\sourceurl/blob/f9bbca3fdd4734ee73628494690a8cec1e111622/NUMERICAL_BENCHMARKS49_96.md\#L71}{51-dimensional entry},
+revision \code{f9bbca3f}, 2026.
+\bibitem{Lee}
+S.~Lee, \emph{CohnElkies}, Lean formalization,
+\href{https://github.com/seewoo5/cohn-elkies-refactor/tree/faf12d21dd315d8998aec11601fe005bb6f0769c}{revision \code{faf12d21}}, 2026.
+\bibitem{S}
+I.~J.~Schoenberg, \emph{Positive definite functions on spheres},
+Duke Math. J. \textbf{9} (1942), 96--108.
+\href{https://doi.org/10.1215/S0012-7094-42-00908-6}{doi:10.1215/S0012-7094-42-00908-6}.
+\end{thebibliography}
+\end{document}
