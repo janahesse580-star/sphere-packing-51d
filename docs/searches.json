@@ -1,0 +1,1046 @@
+{
+  "date": "2026-12-25",
+  "purpose": "Selected public queries for the dimension-51 comparison. Counts are returned items before deduplication. Search indexes and results can change.",
+  "github": [
+    {
+      "utc": "2026-12-25T20:47:26Z",
+      "scope": "repositories",
+      "query": "\"sphere packing\" \"51\" \"upper bound\" in:readme is:public",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:30Z",
+      "scope": "repositories",
+      "query": "\"sphere-packing\" \"unrestricted\" in:readme is:public",
+      "returned": 50,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:33Z",
+      "scope": "repositories",
+      "query": "\"sphere packing\" \"density\" in:readme pushed:>=2026-12-18 is:public",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:39Z",
+      "scope": "repositories",
+      "query": "\"Cohn-Elkies\" in:readme pushed:>=2026-11-20 is:public",
+      "returned": 52,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:42Z",
+      "scope": "repositories",
+      "query": "\"sphere packing\" \"upper bounds\" in:readme pushed:>=2026-12-20 is:public",
+      "returned": 24,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:44Z",
+      "scope": "repositories",
+      "query": "\"sphere packing\" \"three-point\" in:readme is:public",
+      "returned": 22,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:46Z",
+      "scope": "repositories",
+      "query": "\"sphere packing\" \"four-point\" in:readme is:public",
+      "returned": 16,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:48Z",
+      "scope": "repositories",
+      "query": "\"sphere packing\" \"51D\" in:readme is:public",
+      "returned": 1,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:55Z",
+      "scope": "commits",
+      "query": "\"sphere packing\" \"upper\" committer-date:>=2026-12-01",
+      "returned": 35,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:57Z",
+      "scope": "commits",
+      "query": "\"sphere packing\" \"51D\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:47:59Z",
+      "scope": "commits",
+      "query": "\"packing\" \"51-dimensional\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:00Z",
+      "scope": "commits",
+      "query": "\"packing\" \"unrestricted\" \"51D\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:03Z",
+      "scope": "commits",
+      "query": "\"cyclic\" \"packing\" committer-date:>=2026-12-15",
+      "returned": 74,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:07Z",
+      "scope": "commits",
+      "query": "\"Cohn-Elkies\" committer-date:>=2026-12-01",
+      "returned": 38,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:09Z",
+      "scope": "commits",
+      "query": "\"sphere packing\" \"density\" committer-date:>=2026-12-14",
+      "returned": 11,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:19Z",
+      "scope": "commits",
+      "query": "\"packing\" \"51\" repo:alexlegeartis/SpherePackings",
+      "returned": 2,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:20Z",
+      "scope": "commits",
+      "query": "\"51D\" repo:alexlegeartis/SpherePackings",
+      "returned": 10,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:22Z",
+      "scope": "issues",
+      "query": "\"sphere packing\" \"upper bound\" \"51\" is:public",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:31Z",
+      "scope": "issues",
+      "query": "\"sphere packing\" \"density\" updated:>=2026-12-01 is:public",
+      "returned": 89,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:39Z",
+      "scope": "issues",
+      "query": "\"Cohn-Elkies\" is:public updated:>=2026-12-01",
+      "returned": 33,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:44Z",
+      "scope": "issues",
+      "query": "\"sphere packing\" \"three point\" is:public",
+      "returned": 32,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:49Z",
+      "scope": "code",
+      "query": "\"general51_jointp6\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:52Z",
+      "scope": "code",
+      "query": "\"1.37012082e-7\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:55Z",
+      "scope": "code",
+      "query": "\"1.37012082\" \"packing\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:48:58Z",
+      "scope": "code",
+      "query": "\"1.3701208\" \"sphere\"",
+      "returned": 1,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:07Z",
+      "scope": "code",
+      "query": "\"0.000000137012\" \"upper\"",
+      "returned": 2,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:11Z",
+      "scope": "code",
+      "query": "\"1.370120814\"",
+      "returned": 7,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:14Z",
+      "scope": "code",
+      "query": "\"sphere packing\" \"51D\"",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:19Z",
+      "scope": "code",
+      "query": "\"51 dimensions\" \"sphere packing\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:21Z",
+      "scope": "code",
+      "query": "\"51-dimensional\" \"sphere packing\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:25Z",
+      "scope": "code",
+      "query": "\"51D\" \"unrestricted\" \"packing\"",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:32Z",
+      "scope": "code",
+      "query": "\"sphere packing\" \"unrestricted\" \"51\"",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:35Z",
+      "scope": "code",
+      "query": "\"Kravatskiy\" \"51\" \"upper\"",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:50Z",
+      "scope": "code",
+      "query": "\"sphere packing\" \"Gegenbauer\" \"cyclic\"",
+      "returned": 51,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:54Z",
+      "scope": "code",
+      "query": "\"51\" \"Cohn-Elkies\" \"upper bounds\"",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:49:57Z",
+      "scope": "code",
+      "query": "\"NUMERICAL_BENCHMARKS49_96\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:50:00Z",
+      "scope": "code",
+      "query": "\"two_shells_20261225\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:50:03Z",
+      "scope": "code",
+      "query": "\"51D\" \"cyclic\" \"packing\"",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:50:32Z",
+      "scope": "pull requests",
+      "query": "\"sphere packing\" \"upper bound\" \"51\" is:public",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:50:38Z",
+      "scope": "pull requests",
+      "query": "\"sphere packing\" \"density\" updated:>=2026-12-01 is:public",
+      "returned": 93,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:50:43Z",
+      "scope": "pull requests",
+      "query": "\"Cohn-Elkies\" is:public updated:>=2026-12-01",
+      "returned": 67,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T20:50:46Z",
+      "scope": "pull requests",
+      "query": "\"sphere packing\" \"three point\" is:public",
+      "returned": 18,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:45Z",
+      "scope": "repositories",
+      "query": "\"sphere packing\" \"upper\" in:readme pushed:>=2026-12-24 is:public",
+      "returned": 50,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:49Z",
+      "scope": "repositories",
+      "query": "\"Cohn-Elkies\" in:readme pushed:>=2026-12-24 is:public",
+      "returned": 16,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:51Z",
+      "scope": "repositories",
+      "query": "\"51D\" \"packing\" \"unrestricted\" in:readme is:public",
+      "returned": 1,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:53Z",
+      "scope": "repositories",
+      "query": "\"51-dimensional\" \"packing\" \"density\" in:readme is:public",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:54Z",
+      "scope": "repositories",
+      "query": "\"51\" \"sphere packing\" \"unrestricted\" \"three-point\" in:readme is:public",
+      "returned": 1,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:56Z",
+      "scope": "repositories",
+      "query": "\"Kravatskiy\" \"sphere packing\" in:readme is:public",
+      "returned": 7,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:57Z",
+      "scope": "commits",
+      "query": "\"sphere packing\" \"bound\" committer-date:>=2026-12-24",
+      "returned": 4,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:29:59Z",
+      "scope": "commits",
+      "query": "\"packing\" \"upper\" \"51D\" committer-date:>=2026-12-01",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:02Z",
+      "scope": "commits",
+      "query": "\"sphere packing\" \"51\" committer-date:>=2026-12-01",
+      "returned": 1,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:04Z",
+      "scope": "commits",
+      "query": "\"unrestricted\" \"bounds\" \"packing\" committer-date:>=2026-12-20",
+      "returned": 2,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:05Z",
+      "scope": "commits",
+      "query": "\"Cohn-Elkies\" committer-date:>=2026-12-24",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:07Z",
+      "scope": "commits",
+      "query": "\"51D\" repo:alexlegeartis/SpherePackings",
+      "returned": 10,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:09Z",
+      "scope": "issues",
+      "query": "\"sphere packing\" \"unrestricted\" updated:>=2026-12-23 is:public",
+      "returned": 10,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:11Z",
+      "scope": "pull requests",
+      "query": "\"sphere packing\" \"unrestricted\" updated:>=2026-12-23 is:public",
+      "returned": 1,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:13Z",
+      "scope": "issues",
+      "query": "\"Cohn-Elkies\" updated:>=2026-12-23 is:public",
+      "returned": 17,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:15Z",
+      "scope": "pull requests",
+      "query": "\"Cohn-Elkies\" updated:>=2026-12-23 is:public",
+      "returned": 4,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:18Z",
+      "scope": "code",
+      "query": "\"unrestricted\" \"51D\" \"sphere packing\" extension:md",
+      "returned": 9,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:22Z",
+      "scope": "code",
+      "query": "\"upper bound\" \"general51_jointp6\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:25Z",
+      "scope": "code",
+      "query": "\"1.37012082e-7\" extension:md",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:27Z",
+      "scope": "code",
+      "query": "\"Kravatskiy\" \"sphere packing\" \"unrestricted\" extension:md",
+      "returned": 2,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:30:30Z",
+      "scope": "code",
+      "query": "\"upper bound\" \"sphere packing\" \"51\" \"Kravatskiy\" extension:tex",
+      "returned": 6,
+      "limit": 100
+    }
+  ],
+  "catalogues_and_pages": {
+    "arXiv": [
+      {
+        "utc": "2026-12-25T21:30:16.251179Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22sphere%20packing%22%20AND%20all%3A%22density%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:21.667651Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22sphere%20packings%22%20AND%20all%3A%22upper%20bounds%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:27.477935Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22three-point%22%20AND%20all%3A%22packing%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:32.154215Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Cohn-Elkies%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:36.862014Z",
+        "url": "https://export.arxiv.org/api/query?search_query=ti%3A%22sphere%20packing%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:41.893174Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22modular%20bootstrap%22%20AND%20all%3A%22sphere%20packing%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:46.504581Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22sphere%20packing%22%20AND%20all%3A%22unrestricted%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:51.129075Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Cohn%22%20AND%20all%3A%22packing%22%20AND%20all%3A%22cyclic%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:30:55.802960Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22upper%20bounds%22%20AND%20all%3A%22sphere%20packing%22%20AND%20all%3A%22dimension%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:31:00.684847Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Cohn-Elkies%22%20AND%20all%3A%22upper%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:31:05.344629Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Euclidean%22%20AND%20all%3A%22packing%20density%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:31:10.162247Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22sphere%20packing%22%20AND%20all%3A%2251%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:31:14.818961Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22linear%20programming%22%20AND%20all%3A%22packing%20density%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:31:19.535915Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22three-point%22%20AND%20all%3A%22unrestricted%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:43:31.232167Z",
+        "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22sphere%20packing%22%20OR%20all%3A%22sphere%20packings%22%29%20AND%20%28all%3A%22upper%20bound%22%20OR%20all%3A%22upper%20bounds%22%29&sortBy=lastUpdatedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:43:36.953211Z",
+        "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22sphere%20packing%22%20OR%20all%3A%22sphere%20packings%22%29%20AND%20all%3A%22unrestricted%22&sortBy=lastUpdatedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:43:41.899275Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Cohn-Elkies%22&sortBy=lastUpdatedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:43:46.932150Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22packing%22%20AND%20%28all%3A%2251-dimensional%22%20OR%20all%3A%22dimension%2051%22%29&sortBy=lastUpdatedDate&sortOrder=descending&max_results=100"
+      },
+      {
+        "utc": "2026-12-25T21:43:51.821998Z",
+        "url": "https://export.arxiv.org/api/query?search_query=all%3A%22packing%22%20AND%20%28all%3A%22three-point%22%20OR%20all%3A%22four-point%22%29%20AND%20all%3A%22density%22&sortBy=lastUpdatedDate&sortOrder=descending&max_results=100"
+      }
+    ],
+    "Zenodo": [
+      {
+        "utc": "2026-12-25T21:30:16.251179Z",
+        "url": "https://zenodo.org/api/records?q=title%3A%22sphere%20packing%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:20.521626Z",
+        "url": "https://zenodo.org/api/records?q=title%3A%22sphere%20packings%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:25.563767Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22upper%20bound%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:30.442997Z",
+        "url": "https://zenodo.org/api/records?q=%22three-point%22%20AND%20%22sphere%20packing%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:36.355200Z",
+        "url": "https://zenodo.org/api/records?q=%22Cohn-Elkies%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:41.199457Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22density%22%20AND%20%22dimensions%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:45.877093Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22cyclic%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:50.393029Z",
+        "url": "https://zenodo.org/api/records?q=creators.name%3A%22Hashimoto%2C%20Katsutoshi%22%20AND%20%22packing%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:54.549567Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22unrestricted%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:30:59.528230Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22upper%20bounds%22%20AND%20%22unrestricted%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:03.998016Z",
+        "url": "https://zenodo.org/api/records?q=%22three-point%22%20AND%20%22sphere%20packings%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:08.875048Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22formal%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:13.723304Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22Kravatskiy%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:18.278916Z",
+        "url": "https://zenodo.org/api/records?q=title%3A%22Sphere-packing%20density%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:22.393924Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%2251%22%20AND%20%22density%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:27.507924Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%2251D%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:31.582497Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22Kravatskiy%22%20AND%20%22cyclic%22&size=25&sort=mostrecent"
+      },
+      {
+        "utc": "2026-12-25T21:31:35.693542Z",
+        "url": "https://zenodo.org/api/records/25251616/versions/latest"
+      },
+      {
+        "utc": "2026-12-25T21:31:38.502287Z",
+        "url": "https://zenodo.org/api/records/25259526/versions/latest"
+      },
+      {
+        "utc": "2026-12-25T21:31:41.336319Z",
+        "url": "https://zenodo.org/api/records/25408059/versions/latest"
+      },
+      {
+        "utc": "2026-12-25T21:43:14.237486Z",
+        "url": "https://zenodo.org/api/records?q=title%3A%22sphere%20packing%22&size=25&sort=mostrecent&page=2"
+      },
+      {
+        "utc": "2026-12-25T21:43:17.410264Z",
+        "url": "https://zenodo.org/api/records?q=%22Cohn-Elkies%22&size=25&sort=mostrecent&page=2"
+      },
+      {
+        "utc": "2026-12-25T21:43:20.508234Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22density%22%20AND%20%22dimensions%22&size=25&sort=mostrecent&page=2"
+      },
+      {
+        "utc": "2026-12-25T21:43:24.031629Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22formal%22&size=25&sort=mostrecent&page=2"
+      },
+      {
+        "utc": "2026-12-25T21:43:28.221083Z",
+        "url": "https://zenodo.org/api/records?q=%22sphere%20packing%22%20AND%20%22formal%22&size=25&sort=mostrecent&page=3"
+      }
+    ],
+    "OpenAlex": [
+      {
+        "utc": "2026-12-25T21:30:16.251179Z",
+        "url": "https://api.openalex.org/works?search=sphere%20packing%20density%20upper%20bounds&filter=from_publication_date:2024-01-01&per_page=50"
+      },
+      {
+        "utc": "2026-12-25T21:30:18.871703Z",
+        "url": "https://api.openalex.org/works?search=three%20point%20sphere%20packing%20bounds%20SDP&filter=from_publication_date:2024-01-01&per_page=50"
+      },
+      {
+        "utc": "2026-12-25T21:30:21.364010Z",
+        "url": "https://api.openalex.org/works?search=sphere%20packing%20Cohn%20Elkies%20linear%20programming%20bounds&filter=from_publication_date:2024-01-01&per_page=50"
+      },
+      {
+        "utc": "2026-12-25T21:30:24.065927Z",
+        "url": "https://api.openalex.org/works?search=unrestricted%20sphere%20packings%20three-point%20bounds%20cyclic%20kernels&filter=from_publication_date:2024-01-01&per_page=50"
+      }
+    ],
+    "Hexagon": [
+      {
+        "utc": "2026-12-25T21:30:26.070284Z",
+        "url": "https://hexagonmath.org/search?q=sphere%20packing"
+      },
+      {
+        "utc": "2026-12-25T21:30:28.370473Z",
+        "url": "https://hexagonmath.org/search?q=sphere%20packings"
+      },
+      {
+        "utc": "2026-12-25T21:30:30.624574Z",
+        "url": "https://hexagonmath.org/search?q=packing%20density"
+      },
+      {
+        "utc": "2026-12-25T21:30:33.033382Z",
+        "url": "https://hexagonmath.org/search?q=Cohn-Elkies"
+      },
+      {
+        "utc": "2026-12-25T21:30:35.195972Z",
+        "url": "https://hexagonmath.org/search?q=three-point%20bounds"
+      },
+      {
+        "utc": "2026-12-25T21:30:37.398440Z",
+        "url": "https://hexagonmath.org/search?q=sphere-packing%20upper%20bound"
+      },
+      {
+        "utc": "2026-12-25T21:30:39.690477Z",
+        "url": "https://hexagonmath.org/search?q=cyclic%20three-point"
+      },
+      {
+        "utc": "2026-12-25T21:30:41.861327Z",
+        "url": "https://hexagonmath.org/search?q=lattice%20packing"
+      },
+      {
+        "utc": "2026-12-25T21:30:44.359450Z",
+        "url": "https://hexagonmath.org/search?q=unrestricted%20sphere%20packing"
+      },
+      {
+        "utc": "2026-12-25T21:30:46.544451Z",
+        "url": "https://hexagonmath.org/search?q=sphere%20packing%2051"
+      }
+    ],
+    "Crossref": [
+      {
+        "utc": "2026-12-25T20:49:01.599226Z",
+        "url": "https://api.crossref.org/works?query.bibliographic=sphere%20packing%20upper%20bounds%20arbitrary%20density%20Euclidean&filter=from-pub-date:2023-01-01&rows=75&select=title,DOI,issued"
+      },
+      {
+        "utc": "2026-12-25T20:49:12.450960Z",
+        "url": "https://api.crossref.org/works?query.bibliographic=three-point%20sphere%20packing%20density%20bounds%20Cohn%20Elkies&filter=from-pub-date:2023-01-01&rows=75&select=title,DOI,issued"
+      },
+      {
+        "utc": "2026-12-25T20:49:23.748943Z",
+        "url": "https://api.crossref.org/works?query.bibliographic=semidefinite%20packing%20bounds%20three%20point%20harmonic%20analysis&filter=from-pub-date:2023-01-01&rows=75&select=title,DOI,issued"
+      },
+      {
+        "utc": "2026-12-25T20:49:35.370784Z",
+        "url": "https://api.crossref.org/works?query.bibliographic=linear%20programming%20high-dimensional%20sphere%20packing%20bounds&filter=from-pub-date:2023-01-01&rows=75&select=title,DOI,issued"
+      }
+    ],
+    "DataCite": [
+      {
+        "utc": "2026-12-25T20:49:01.599226Z",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22sphere%20packing%22&sort=-created&page%5Bsize%5D=100"
+      },
+      {
+        "utc": "2026-12-25T21:00:36.287991Z",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22three-point%20bounds%22&page%5Bsize%5D=50"
+      },
+      {
+        "utc": "2026-12-25T20:49:44.836424Z",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22Cohn-Elkies%22&sort=-created&page%5Bsize%5D=100"
+      },
+      {
+        "utc": "2026-12-25T20:50:05.301237Z",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22sphere%20packings%22&sort=-created&page%5Bsize%5D=100"
+      }
+    ],
+    "pages": [
+      {
+        "utc": "2026-12-25T21:30:16.253186Z",
+        "url": "https://www.daviddelaat.nl/publications/"
+      },
+      {
+        "utc": "2026-12-25T21:30:18.749522Z",
+        "url": "https://www.microsoft.com/en-us/research/people/cohn/"
+      },
+      {
+        "utc": "2026-12-25T21:30:21.970098Z",
+        "url": "https://delaat.nl/"
+      },
+      {
+        "utc": "2026-12-25T21:30:26.874736Z",
+        "url": "https://delaat.nl/publications.html"
+      },
+      {
+        "utc": "2026-12-25T21:30:31.698504Z",
+        "url": "https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/"
+      },
+      {
+        "utc": "2026-12-25T21:30:34.716567Z",
+        "url": "https://mathbases.org/d/sphere-packing-density-table"
+      },
+      {
+        "utc": "2026-12-25T21:30:36.833706Z",
+        "url": "https://leapsinbounds.org/"
+      },
+      {
+        "utc": "2026-12-25T21:30:38.968281Z",
+        "url": "https://hexagonmath.org/2612.05232"
+      },
+      {
+        "utc": "2026-12-25T21:30:41.375354Z",
+        "url": "https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/density.html"
+      },
+      {
+        "utc": "2026-12-25T21:30:44.101337Z",
+        "url": "https://dspace.mit.edu/server/api/core/bitstreams/8651d342-73d4-4b91-bba8-7074de435e4a"
+      }
+    ]
+  },
+  "web": [
+    {
+      "utc": "2026-12-25T21:29:58Z",
+      "terms": [
+        "\"51\" \"sphere packing\" \"upper bounds\" unrestricted density after:2026-12-20",
+        "\"Kravatskiy\" sphere \"51D\" December density arbitrary"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:29:59Z",
+      "terms": [
+        "site:github.com \"51D\" \"sphere packing\" unrestricted \"bound\" density",
+        "site:github.com \"sphere packing\" \"weighted\" \"upper bounds\" near neighbors density Kravatskiy"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:00Z",
+      "terms": [
+        "site:zenodo.org/records sphere packing Euclidean upper bound density after:2026-12-20",
+        "site:arxiv.org/abs \"sphere packing\" \"bounds\" after:2026-12-20"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:00Z",
+      "terms": [
+        "site:hexagonmath.org 51-dimensional sphere packing bounds density",
+        "\"sphere-packing\" \"1.37012082\" unrestricted"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:01Z",
+      "terms": [
+        "finite upper bounds for high dimensional Euclidean packing three-point cyclic cutoff Kravatskiy sphere packing weighted neighbor"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:02Z",
+      "terms": [
+        "\"sphere packing\" \"upper bounds\" Henry Cohn web table 51 high-dimensional 2026 \"unrestricted\"",
+        "\"sphere packing\" three point David de Laat Andrew Salmon papers density Kravatskiy"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:02Z",
+      "terms": [
+        "site:leapsinbounds.org \"sphere packing density\" upper bounds 51D",
+        "site:mathbases.org \"sphere packing\" \"upper\" 51"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:03Z",
+      "terms": [
+        "site:openreview.net sphere packing harmonic programming upper bound 2026",
+        "site:osf.io \"sphere packing\" unrestricted upper bound density"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:03Z",
+      "terms": [
+        "高维等球堆积 密度 上界 51维 三点 线性规划 2026",
+        "\"51\" \"упаковки шаров\" \"верхние оценки\" плотности Краватский"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:04Z",
+      "terms": [
+        "高次元 球充填 上界 三点 51次元 橋本 2026 密度",
+        "\"51\" \"sphere packing\" improved upper bounds 2026 harmonic density general packing"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:05Z",
+      "terms": [
+        "\"51 dimensions\" density packing linear programming sphere density new table high-dimensional sphere packing bounds sharp LP numerical 2026",
+        "site:dspace.mit.edu \"density\" \"packing\" Henry Cohn table"
+      ]
+    },
+    {
+      "utc": "2026-12-25T21:30:05Z",
+      "terms": [
+        "https://arxiv.org/abs/2612.31342",
+        "https://www.daviddelaat.nl/publications/",
+        "https://arxiv.org/abs/2206.15373"
+      ]
+    }
+  ],
+  "github_repository_pages": [
+    {
+      "utc": "2026-12-25T21:45:25Z",
+      "query": "\"sphere packing\" \"51\" \"upper bound\" in:readme is:public",
+      "page": 1,
+      "limit": 100,
+      "returned": 100
+    },
+    {
+      "utc": "2026-12-25T21:45:31Z",
+      "query": "\"sphere packing\" \"51\" \"upper bound\" in:readme is:public",
+      "page": 2,
+      "limit": 100,
+      "returned": 100
+    },
+    {
+      "utc": "2026-12-25T21:45:36Z",
+      "query": "\"sphere packing\" \"51\" \"upper bound\" in:readme is:public",
+      "page": 3,
+      "limit": 100,
+      "returned": 100
+    },
+    {
+      "utc": "2026-12-25T21:45:41Z",
+      "query": "\"sphere packing\" \"51\" \"upper bound\" in:readme is:public",
+      "page": 4,
+      "limit": 100,
+      "returned": 14
+    },
+    {
+      "utc": "2026-12-25T21:45:44Z",
+      "query": "\"sphere packing\" \"density\" in:readme pushed:>=2026-12-18 is:public",
+      "page": 1,
+      "limit": 100,
+      "returned": 100
+    },
+    {
+      "utc": "2026-12-25T21:45:48Z",
+      "query": "\"sphere packing\" \"density\" in:readme pushed:>=2026-12-18 is:public",
+      "page": 2,
+      "limit": 100,
+      "returned": 49
+    },
+    {
+      "utc": "2026-12-25T21:45:51Z",
+      "query": "\"sphere packing\" \"upper bound\" in:readme pushed:>=2026-12-15 is:public",
+      "page": 1,
+      "limit": 100,
+      "returned": 100
+    },
+    {
+      "utc": "2026-12-25T21:45:56Z",
+      "query": "\"sphere packing\" \"upper bound\" in:readme pushed:>=2026-12-15 is:public",
+      "page": 2,
+      "limit": 100,
+      "returned": 48
+    },
+    {
+      "utc": "2026-12-25T21:45:59Z",
+      "query": "\"sphere packing\" \"unrestricted\" in:readme is:public",
+      "page": 1,
+      "limit": 100,
+      "returned": 51
+    },
+    {
+      "utc": "2026-12-25T21:46:03Z",
+      "query": "\"packing density\" \"Cohn\" \"upper\" in:readme pushed:>=2026-11-15 is:public",
+      "page": 1,
+      "limit": 100,
+      "returned": 100
+    },
+    {
+      "utc": "2026-12-25T21:46:07Z",
+      "query": "\"packing density\" \"Cohn\" \"upper\" in:readme pushed:>=2026-11-15 is:public",
+      "page": 2,
+      "limit": 100,
+      "returned": 93
+    },
+    {
+      "utc": "2026-12-25T21:46:11Z",
+      "query": "\"packing\" \"Kravatskiy\" in:readme is:public",
+      "page": 1,
+      "limit": 100,
+      "returned": 13
+    }
+  ],
+  "github_refinements": [
+    {
+      "utc": "2026-12-25T21:47:51Z",
+      "scope": "issues",
+      "query": "\"sphere packing\" \"51\" \"upper bound\" in:title,body is:public",
+      "returned": 7,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:47:53Z",
+      "scope": "pull requests",
+      "query": "\"sphere packing\" \"51\" \"upper bound\" in:title,body is:public",
+      "returned": 6,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:10Z",
+      "scope": "issues",
+      "query": "\"sphere packing\" \"51D\" in:title,body is:public",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:12Z",
+      "scope": "pull requests",
+      "query": "\"sphere packing\" \"51D\" in:title,body is:public",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:13Z",
+      "scope": "issues",
+      "query": "\"Kravatskiy\" \"packing\" \"upper\" in:title,body is:public",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:15Z",
+      "scope": "pull requests",
+      "query": "\"Kravatskiy\" \"packing\" \"upper\" in:title,body is:public",
+      "returned": 2,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:17Z",
+      "scope": "issues",
+      "query": "\"Cohn-Elkies\" \"three-point\" in:title,body is:public",
+      "returned": 6,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:21Z",
+      "scope": "pull requests",
+      "query": "\"Cohn-Elkies\" \"three-point\" in:title,body is:public",
+      "returned": 3,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:24Z",
+      "scope": "code",
+      "query": "\"51D\" \"certificate\" \"Cohn-Elkies\" \"density\"",
+      "returned": 7,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:27Z",
+      "scope": "code",
+      "query": "\"sphere packing\" \"upper bound\" \"51-dimensional\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:31Z",
+      "scope": "code",
+      "query": "\"51D\" \"replay\" \"unrestricted\" \"kernel\"",
+      "returned": 100,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:37Z",
+      "scope": "code",
+      "query": "\"power-six\" \"51D\" \"Kravatskiy\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:40Z",
+      "scope": "code",
+      "query": "\"sphere packing\" \"49–96\" \"51D\"",
+      "returned": 0,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:42Z",
+      "scope": "code",
+      "query": "\"1.3701208\" \"51D\"",
+      "returned": 10,
+      "limit": 100
+    },
+    {
+      "utc": "2026-12-25T21:48:51Z",
+      "scope": "code",
+      "query": "\"sphere packing\" \"unrestricted\" \"51\" \"cyclic\" \"Gegenbauer\"",
+      "returned": 19,
+      "limit": 100
+    }
+  ]
+}
