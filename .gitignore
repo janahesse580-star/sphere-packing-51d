@@ -1,0 +1,12 @@
+.lake/
+__pycache__/
+*.py[cod]
+*.ndjson
+formal/run-logs/
+*.olean*
+*.ilean
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.xdv
+paper/*.synctex.gz
