@@ -1,0 +1,16 @@
+{
+ "repo": "https://github.com/seewoo5/cohn-elkies-refactor/",
+ "rev": "faf12d21dd315d8998aec11601fe005bb6f0769c",
+ "upstream_sha256": {
+  "CohnElkies/SpherePacking/CohnElkiesBound.lean": "26da84e6ed37ecee50fc8454a066032eaf1ec3a7cadbbe27f8db31c9552f7213",
+  "CohnElkies/SpherePacking/PeriodicApproximation.lean": "4523ae3492c9fac14cd75021925f90376ab366386dcc9bc10af55bc6d5cbdcaa",
+  "CohnElkiesForMathlib/Analysis/Fourier/PoissonSummation.lean": "cc8bfe4dd0e4af3fd6c533dd1b1c703fd9a2212a40bc9e0346c6190ad1300e0b",
+  "CohnElkies/SpherePacking/Periodic.lean": "c03451e23e8ede133c8bcfff863e7416edecb469ec2a44c9755ba29dd772b884",
+  "CohnElkiesForMathlib/Analysis/Fourier/FourierTransform.lean": "b3541cf4e79656896289a932077aeec4f564afbf70e50b31bf8cf4b785c32db5",
+  "CohnElkies/SpherePacking/Basic.lean": "7f2956aabf9018f38bdf4abc7e0cc8f1521a8b5ec256900ad9ca31dc1b922cbc",
+  "CohnElkiesForMathlib/Topology/Algebra/InfiniteSum/ENat.lean": "fb300bc481ffc73eda697d30ff6d22f3351cff32907f0f1999d93d4993a627a5",
+  "CohnElkies/Basic.lean": "b38ac7ba249f30a6cb8fb62c4c880a5d8bad12437d2e0cf6664f79d8cde2427e",
+  "LICENSE": "e7a76e0660e83adb56cfbbda32b120298e6c1f5b501e8c0559183c10eb5664b4",
+  "NOTICE": "ea96190cb0658e92db23ad53950245131f128e88030a0537e75f8b72cc7fc1f4"
+ }
+}
